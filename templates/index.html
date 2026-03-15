@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audio Transcriber</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>🎤 Whisper Audio Transcriber</h1>
+
+<form action="/transcribe" method="post" enctype="multipart/form-data">
+
+<input type="file" name="audio" required>
+
+<button type="submit">Transcribe</button>
+
+</form>
+
+{% if transcription %}
+
+<h2>Transcription</h2>
+
+<p>{{ transcription }}</p>
+
+
+<h2>Sentiment</h2>
+<p>{{ sentiment }}</p>
+{% endif %}
+
+</body>
+</html>
